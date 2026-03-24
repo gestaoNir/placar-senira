@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placar Envolvente SENIRA - Evolução da NIRA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-purple: #b829dd;
+            --neon-green: #00ff88;
+            --dark-bg: #0a0e27;
+            --panel-bg: rgba(16, 24, 64, 0.8);
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 29, 221, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        /* Grid de fundo animado */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .logo-senira {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            letter-spacing: 5px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(184, 41, 221, 0.8)); }
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: var(--neon-blue);
+            margin-top: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        /* Área da NIRA - Personagem Principal */
+        .nira-stage {
+            background: var(--panel-bg);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.1);
+        }
+        
+        .nira-stage::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-blue));
+            border-radius: 30px;
+            opacity: 0.3;
+            z-index: -1;
+            animation: borderRotate 4s linear infinite;
+        }
+        
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .nira-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        /* Visual da NIRA */
+        .nira-visual {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .nira-avatar {
+            width: 300px;
+            height: 400px;
+            margin: 0 auto;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        /* Silhueta da NIRA em CSS/SVG */
+        .nira-body {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .nira-silhouette {
+            fill: url(#niraGradient);
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+            transition: all 0.5s ease;
+        }
+        
+        .nira-level-1 { opacity: 0.3; filter: grayscale(100%); }
+        .nira-level-2 { opacity: 0.6; filter: grayscale(50%); }
+        .nira-level-3 { opacity: 0.8; filter: grayscale(20%); }
+        .nira-level-4 { opacity: 1; filter: none; animation: niraPulse 2s infinite; }
+        
+        @keyframes niraPulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8)); }
+        }
+        
+        .nira-parts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .circuit-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 212, 255, 0.1) 10px,
+                rgba(0, 212, 255, 0.1) 12px
+            );
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .nira-level-2 .circuit-lines,
+        .nira-level-3 .circuit-lines,
+        .nira-level-4 .circuit-lines {
+            opacity: 1;
+        }
+        
+        /* Status da NIRA */
+        .nira-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            border: 1px solid var(--neon-blue);
+        }
+        
+        .nira-phase {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+        
+        .nira-description {
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+        
+        /* Área de Progresso */
+        .progress-area {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .mci-card {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .mci-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .mci-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3em;
+            color: var(--neon-blue);
+        }
+        
+        .mci-timeline {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .progress-container {
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .progress-bar-bg {
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 25px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            position: relative;
+        }
+        
+        .marker {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .marker-dot {
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 5px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .marker.active .marker-dot {
+            background: var(--neon-green);
+            border-color: white;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+        
+        .marker-label {
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .marker.active .marker-label {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+        
+        .mci-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+        }
+        
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+        
+        /* Área de MDs */
+        .md-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .md-card {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(184, 41, 221, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .md-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--neon-purple), var(--neon-blue));
+        }
+        
+        .md-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(184, 41, 221, 0.2);
+        }
+        
+        .md-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+        
+        .md-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1em;
+            color: var(--neon-purple);
+            line-height: 1.3;
+        }
+        
+        .md-badge {
+            background: rgba(184, 41, 221, 0.2);
+            color: var(--neon-purple);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            border: 1px solid var(--neon-purple);
+        }
+        
+        .md-progress-container {
+            margin: 20px 0;
+        }
+        
+        .md-progress-bar {
+            height: 35px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(184, 41, 221, 0.3);
+        }
+        
+        .md-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            border-radius: 18px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(184, 41, 221, 0.4);
+        }
+        
+        .md-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+        
+        .md-current {
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+        
+        .md-target {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .md-deadline {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.8);
+            border-left: 3px solid var(--neon-green);
+        }
+        
+        /* Controles */
+        .controls {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .controls-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .control-group {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+        
+        .control-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-radius: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        
+        .control-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .btn-update {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* História/Contexto */
+        .story-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .story-title {
+            color: var(--neon-green);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .story-text {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .logo-senira { font-size: 2em; }
+            .nira-container { flex-direction: column; }
+            .nira-avatar { width: 200px; height: 280px; }
+            .mci-stats { grid-template-columns: 1fr; }
+            .md-section { grid-template-columns: 1fr; }
+        }
+        
+        /* Animações de entrada */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header fade-in">
+            <h1 class="logo-senira">⚡ PLACAR ENVOLVENTE SENIRA ⚡</h1>
+            <p class="subtitle">Sistema de Evolução da NIRA - Regulação Ambulatorial</p>
+        </header>
+        
+        <!-- Área Principal da NIRA -->
+        <div class="nira-stage fade-in">
+            <div class="nira-container">
+                <!-- Visual da NIRA -->
+                <div class="nira-visual">
+                    <div class="nira-avatar" id="niraAvatar">
+                        <svg viewBox="0 0 200 300" class="nira-body">
+                            <defs>
+                                <linearGradient id="niraGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#b829dd;stop-opacity:1" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Silhueta da NIRA (Androide) -->
+                            <g class="nira-silhouette" id="niraShape">
+                                <!-- Cabeça -->
+                                <ellipse cx="100" cy="40" rx="35" ry="40" fill="url(#niraGradient)" opacity="0.9"/>
+                                <!-- Olhos -->
+                                <ellipse cx="85" cy="35" rx="8" ry="5" fill="#00ff88" filter="url(#glow)"/>
+                                <ellipse cx="115" cy="35" rx="8" ry="5" fill="#00ff88" filter="url(#glow)"/>
+                                <!-- Corpo -->
+                                <path d="M 60 80 Q 100 70 140 80 L 130 180 L 70 180 Z" fill="url(#niraGradient)" opacity="0.8"/>
+                                <!-- Braços -->
+                                <path d="M 60 90 Q 40 120 35 160" stroke="url(#niraGradient)" stroke-width="15" fill="none" stroke-linecap="round"/>
+                                <path d="M 140 90 Q 160 120 165 160" stroke="url(#niraGradient)" stroke-width="15" fill="none" stroke-linecap="round"/>
+                                <!-- Pernas -->
+                                <path d="M 80 180 L 75 250" stroke="url(#niraGradient)" stroke-width="18" fill="none" stroke-linecap="round"/>
+                                <path d="M 120 180 L 125 250" stroke="url(#niraGradient)" stroke-width="18" fill="none" stroke-linecap="round"/>
+                                <!-- Circuitos -->
+                                <path d="M 85 100 L 115 100 M 90 120 L 110 120 M 85 140 L 115 140" 
+                                      stroke="#00ff88" stroke-width="2" fill="none" opacity="0.6"/>
+                            </g>
+                        </svg>
+                        <div class="circuit-lines"></div>
+                    </div>
+                    
+                    <div class="nira-status">
+                        <div class="nira-phase" id="niraPhase">🔋 FASE 1: DESPERTAR</div>
+                        <div class="nira-description" id="niraDesc">
+                            NIRA está em modo de standby. A maturidade digital está inicializando...
+                        </div>
+                    </div>
+                    
+                    <div class="story-panel">
+                        <div class="story-title">📖 A JORNADA DA NIRA</div>
+                        <div class="story-text" id="storyText">
+                            NIRA (Núcleo Inteligente de Regulação Ambulatorial) é nossa androide guia. 
+                            Conforme aumentamos a maturidade digital do NIR, ela ganha mais energia e 
+                            funcionalidades. Ajude NIRA a alcançar sua forma completa!
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Área de Progresso -->
+                <div class="progress-area">
+                    <!-- MCI -->
+                    <div class="mci-card">
+                        <div class="mci-header">
+                            <div class="mci-title">🎯 META CRUCIALMENTE IMPORTANTE</div>
+                            <div class="mci-timeline">📅 9/3/2026 → 31/10/2026</div>
+                        </div>
+                        
+                        <h3 style="margin-bottom: 15px; color: white; font-size: 1.2em;">
+                            MATURIDADE DIGITAL DO NIR AMBULATORIAL
+                        </h3>
+                        
+                        <div class="progress-container">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="mciBar" style="width: 30%"></div>
+                            </div>
+                            <div class="progress-markers">
+                                <div class="marker active" data-phase="1">
+                                    <div class="marker-dot"></div>
+                                    <div class="marker-label">Início<br>30%</div>
+                                </div>
+                                <div class="marker" data-phase="2">
+                                    <div class="marker-dot"></div>
+                                    <div class="marker-label">Fase 2<br>50%</div>
+                                </div>
+                                <div class="marker" data-phase="3">
+                                    <div class="marker-dot"></div>
+                                    <div class="marker-label">Fase 3<br>75%</div>
+                                </div>
+                                <div class="marker" data-phase="4">
+                                    <div class="marker-dot"></div>
+                                    <div class="marker-label">Completo<br>100%</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mci-stats">
+                            <div class="stat-box">
+                                <div class="stat-value" id="mciAtual">30%</div>
+                                <div class="stat-label">Atual</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="mciMeta">100%</div>
+                                <div class="stat-label">Meta</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-value" id="mciFalta">70%</div>
+                                <div class="stat-label">Evoluir</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Medidas de Direção -->
+        <div class="md-section fade-in">
+            <div class="md-card">
+                <div class="md-header">
+                    <div class="md-title">📊 CONFORMIDADE DE REGISTROS E ITENS DE PARAMETRIZAÇÃO</div>
+                    <div class="md-badge">MD PRINCIPAL</div>
+                </div>
+                
+                <div class="md-progress-container">
+                    <div class="md-progress-bar">
+                        <div class="md-progress-fill" id="md1Bar" style="width: 55%">
+                            <span style="margin-right: 10px;">55%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md-details">
+                    <span class="md-current">Atual: <strong>55%</strong></span>
+                    <span class="md-target">Meta: 100%</span>
+                </div>
+                
+                <div class="md-deadline">
+                    🎯 Prazo: 31/05/2026 | Evolução: 51% → 100%
+                </div>
+            </div>
+            
+            <!-- Espaço para futuras MDs -->
+            <div class="md-card" style="border-style: dashed; opacity: 0.7;">
+                <div class="md-header">
+                    <div class="md-title">➕ ADICIONAR NOVA MEDIDA DE DIREÇÃO</div>
+                </div>
+                <p style="color: rgba(255,255,255,0.6); text-align: center; padding: 20px;">
+                    Clique no painel de controle abaixo para adicionar mais MDs conforme necessário
+                </p>
+            </div>
+        </div>
+        
+        <!-- Painel de Controle -->
+        <div class="controls fade-in">
+            <div class="controls-title">🎮 PAINEL DE CONTROLE - ATUALIZAR EVOLUÇÃO</div>
+            
+            <div class="control-grid">
+                <div class="control-group">
+                    <label class="control-label">🎯 MCI - Maturidade Digital (%)</label>
+                    <input type="number" class="control-input" id="inputMCI" value="30" min="30" max="100" placeholder="30-100">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">📊 MD - Conformidade de Registros (%)</label>
+                    <input type="number" class="control-input" id="inputMD1" value="55" min="0" max="100" placeholder="0-100">
+                </div>
+            </div>
+            
+            <button class="btn-update" onclick="atualizarPlacar()">
+                ⚡ ATUALIZAR EVOLUÇÃO DA NIRA ⚡
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Dados iniciais baseados no print
+        let dados = {
+            mci: { atual: 30, meta: 100, inicio: '9/3/2026', fim: '31/10/2026' },
+            md1: { atual: 55, meta: 100, inicio: 51, prazo: '31/05/2026' }
+        };
+        
+        // Fases da NIRA baseadas na evolução
+        const fasesNira = [
+            {
+                min: 0,
+                max: 30,
+                nome: "🔋 FASE 1: DESPERTAR",
+                desc: "NIRA está em modo de standby. A maturidade digital está inicializando...",
+                classe: "nira-level-1",
+                historia: "NIRA acorda de seu sono digital. Os primeiros circuitos começam a pulsar com energia básica."
+            },
+            {
+                min: 31,
+                max: 50,
+                nome: "⚡ FASE 2: ATIVAÇÃO",
+                desc: "Sistemas principais online! NIRA ganha movimento e processa os primeiros dados.",
+                classe: "nira-level-2",
+                historia: "A androide começa a andar! A integração com o PEP está estabelecida e os primeiros atendimentos fluem."
+            },
+            {
+                min: 51,
+                max: 75,
+                nome: "🚀 FASE 3: OTIMIZAÇÃO",
+                desc: "NIRA opera em capacidade avançada. Automação e inteligência em pleno funcionamento!",
+                classe: "nira-level-3",
+                historia: "NIRA agora pode prever demandas e otimizar filas automaticamente. A regulação ambulatorial nunca foi tão eficiente!"
+            },
+            {
+                min: 76,
+                max: 100,
+                nome: "👑 FASE 4: SUPREMACIA DIGITAL",
+                desc: "NIRA atingiu sua forma final! Maturidade digital completa alcançada!",
+                classe: "nira-level-4",
+                historia: "A NIRA está completa! Todos os sistemas integrados, filas otimizadas e atendimentos fluindo perfeitamente. Missão cumprida!"
+            }
+        ];
+        
+        function atualizarPlacar() {
+            // Pegar valores dos inputs
+            const novoMCI = parseInt(document.getElementById('inputMCI').value) || 30;
+            const novoMD1 = parseInt(document.getElementById('inputMD1').value) || 55;
+            
+            // Validar
+            if (novoMCI < 30 || novoMCI > 100) {
+                alert('MCI deve estar entre 30% e 100%');
+                return;
+            }
+            
+            // Atualizar dados
+            dados.mci.atual = novoMCI;
+            dados.md1.atual = novoMD1;
+            
+            // Atualizar visual MCI
+            document.getElementById('mciBar').style.width = novoMCI + '%';
+            document.getElementById('mciAtual').textContent = novoMCI + '%';
+            document.getElementById('mciFalta').textContent = (100 - novoMCI) + '%';
+            
+            // Atualizar marcadores
+            document.querySelectorAll('.marker').forEach((marker, index) => {
+                const faseValor = [30, 50, 75, 100][index];
+                if (novoMCI >= faseValor) {
+                    marker.classList.add('active');
+                } else {
+                    marker.classList.remove('active');
+                }
+            });
+            
+            // Atualizar MD
+            document.getElementById('md1Bar').style.width = novoMD1 + '%';
+            document.querySelector('.md-current strong').textContent = novoMD1 + '%';
+            
+            // Atualizar NIRA
+            atualizarNira(novoMCI);
+            
+            // Efeito visual de atualização
+            const btn = document.querySelector('.btn-update');
+            btn.textContent = '✅ EVOLUÇÃO ATUALIZADA!';
+            btn.style.background = 'linear-gradient(45deg, #00ff88, #00d4ff)';
+            setTimeout(() => {
+                btn.textContent = '⚡ ATUALIZAR EVOLUÇÃO DA NIRA ⚡';
+                btn.style.background = '';
+            }, 2000);
+        }
+        
+        function atualizarNira(porcentagem) {
+            const fase = fasesNira.find(f => porcentagem >= f.min && porcentagem <= f.max) || fasesNira[0];
+            
+            // Atualizar textos
+            document.getElementById('niraPhase').textContent = fase.nome;
+            document.getElementById('niraDesc').textContent = fase.desc;
+            document.getElementById('storyText').textContent = fase.historia;
+            
+            // Atualizar visual da NIRA (remover classes antigas e adicionar nova)
+            const niraShape = document.getElementById('niraShape');
+            niraShape.classList.remove('nira-level-1', 'nira-level-2', 'nira-level-3', 'nira-level-4');
+            niraShape.classList.add(fase.classe);
+            
+            // Efeito de transição
+            const avatar = document.getElementById('niraAvatar');
+            avatar.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                avatar.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Inicializar
+        window.onload = function() {
+            atualizarNira(30);
+            
+            // Animação inicial da barra
+            setTimeout(() => {
+                document.getElementById('mciBar').style.width = '30%';
+                document.getElementById('md1Bar').style.width = '55%';
+            }, 500);
+        };
+        
+        // Permitir atualização com Enter
+        document.querySelectorAll('.control-input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') atualizarPlacar();
+            });
+        });
+    </script>
+</body>
+</html>
